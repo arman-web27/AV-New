@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#234232">
+  <title>धन्यवाद | Ayurvani Capsules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --bg-soft: #F2EDE3;
+      --surface: #FFFFFF;
+      --text: #1F2421;
+      --text-muted: #555E57;
+      --primary: #234232;
+      --primary-hover: #1A3326;
+      --highlight: #D4A84F;
+      --highlight-soft: rgba(212, 168, 79, 0.16);
+      --border: rgba(35, 66, 50, 0.12);
+      --shadow-md: 0 8px 24px rgba(31, 36, 33, 0.08);
+      --font-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ty-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 22px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ty-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(35, 66, 50, 0.2);
+    }
+
+    .ty-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .ty-badge {
+      display: inline-block;
+      background: var(--highlight-soft);
+      color: var(--primary);
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 24px;
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    .ty-product-img {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 6px 18px rgba(31, 36, 33, 0.08);
+      display: block;
+    }
+
+    .ty-info {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .ty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FAF8F3;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .ty-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+      .ty-card {
+        padding: 32px 20px;
+      }
+      .ty-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="ty-card">
+    <div class="ty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </div>
+    <span class="ty-badge">ऑर्डर प्राप्त हुआ</span>
+    <h1>धन्यवाद!</h1>
+    <p>आपका Ayurvani ऑर्डर सफलतापूर्वक दर्ज कर लिया गया है। हमारी टीम जल्द ही आपसे संपर्क करके ऑर्डर कन्फर्म करेगी।</p>
+    <img src="images/product1.avif" alt="Ayurvani" class="ty-product-img" width="140" height="140">
+    <div class="ty-info">कैश ऑन डिलीवरी (COD) उपलब्ध • Ayurvani</div>
+    <a href="index.html" class="ty-btn">मुख्य पेज पर वापस जाएं</a>
+  </main>
+</body>
+</html>
