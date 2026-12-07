@@ -1,7 +1,27 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="js" lang="hi">
 <head>
   <meta charset="utf-8">
+  <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src='https://connect.facebook.net/en_US/fbevents.js';
+      s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script');
+
+      fbq('init', '4360876634186635');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=4360876634186635&ev=PageView&noscript=1"
+        alt="" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#234232">
@@ -19,8 +39,6 @@
   <meta property="og:image" content="https://tulirnaturals.com/cdn/shop/files/Tulir_Naturals_hero_page.avif?v=1792493595">
   <meta property="og:image:width" content="1080">
   <meta property="og:image:height" content="1080">
-  <meta property="og:price:amount" content="2499.00">
-  <meta property="og:price:currency" content="INR">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -367,9 +385,17 @@
 
     .t-pdp__trust {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
       margin: 0 0 18px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .t-pdp__trust::-webkit-scrollbar {
+      display: none;
     }
 
     .t-pdp__trust span {
@@ -380,8 +406,112 @@
       font-weight: 700;
       color: var(--primary);
       background: rgba(18, 69, 45, 0.08);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .t-pdp__trust span svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .t-pdp__trust {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        white-space: normal;
+      }
+
+      .t-pdp__trust span {
+        flex: 1 1 100%;
+      }
+    }
+
+    .t-pdp__offer-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 18px;
+      border-radius: 12px;
+    }
+
+    .t-pdp__certificate-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 18px;
+      border-radius: 12px;
+    }
+
+    .t-doctor {
+      padding: 64px 20px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .t-doctor__wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .t-doctor__content h2 {
+      margin: 10px 0 14px;
+      color: var(--primary);
+      font-size: clamp(26px, 3.4vw, 42px);
+      line-height: 1.15;
+    }
+
+    .t-doctor__content p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .t-doctor__image {
+      min-height: 300px;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .t-doctor__image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: calc(var(--radius-md) - 2px);
+    }
+
+    @media (max-width: 700px) {
+      .t-doctor {
+        padding: 44px 16px;
+      }
+
+      .t-doctor__wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .t-doctor__image {
+        min-height: 220px;
+      }
     }
 
     .t-pdp__price-box {
@@ -1896,19 +2026,23 @@
     .t-stky__info {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .t-stky__t {
+    .t-stky__perk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 15px;
+      white-space: nowrap;
     }
 
-    .t-stky__p {
-      font-weight: 800;
-      font-size: 17px;
+    .t-stky__perk svg {
+      width: 18px;
+      height: 18px;
       color: var(--highlight);
+      flex-shrink: 0;
     }
 
     .t-stky__btn {
@@ -2436,17 +2570,15 @@
         gap: 10px;
       }
       .t-stky__info {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
+        gap: 8px;
       }
-      .t-stky__t {
-        font-size: 13px;
-        line-height: 1.2;
+      .t-stky__perk {
+        font-size: 11px;
+        gap: 4px;
       }
-      .t-stky__p {
-        font-size: 15px;
-        line-height: 1.2;
+      .t-stky__perk svg {
+        width: 16px;
+        height: 16px;
       }
       .t-stky__btn {
         padding: 10px 16px;
@@ -2630,23 +2762,12 @@
           </p>
 
           <div class="t-pdp__trust">
-            <span>✓ 7 पारंपरिक जड़ी-बूटियां</span>
-            <span>✓ कैश ऑन डिलीवरी (COD) उपलब्ध</span>
-            <span>✓ दैनिक स्वास्थ्य सपोर्ट</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>7 Traditional Herbs</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M3 7V5h14"/><circle cx="17" cy="13" r="1"/></svg>Cash on Delivery Available</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>Daily Health Support</span>
           </div>
 
-          <div class="t-pdp__price-box">
-            <div class="t-pdp__price" data-price>
-              <span class="t-pdp__now" data-now>₹2,499</span>
-              <span class="t-pdp__was" data-was>₹3,000</span>
-              <span class="t-pdp__off" data-off>(17% OFF)</span>
-              <span class="t-pdp__tax">MRP (incl. of all taxes) • <strong>You save ₹501</strong></span>
-            </div>
-            <div class="t-offer-banner">
-              <span class="t-offer-dot">विशेष ऑफर</span>
-              <span>आपकी दैनिक आयुर्वेदिक स्वास्थ्य दिनचर्या — <strong>कैश ऑन डिलीवरी (COD) उपलब्ध!</strong></span>
-            </div>
-          </div>
+          <img class="t-pdp__offer-image" src="images/offer.avif" alt="Limited offer: Get flat 10% off on every order" loading="lazy">
 
           <form class="t-pdp__form" onsubmit="return false;" data-form>
             <input type="hidden" name="id" value="44611942842446" data-single>
@@ -2664,41 +2785,7 @@
             <p class="t-pdp__err" data-err hidden></p>
           </form>
 
-          <ul class="t-pdp__pts">
-            <li>दिमाग की सेहत और ताज़गी</li>
-            <li>बेहतर याददाश्त और ध्यान</li>
-            <li>नसों को शांत और मजबूत रखे</li>
-            <li>मन की शांति और रोज़ की सेहत</li>
-          </ul>
-
-          <div class="t-acc">
-            <details open>
-              <summary>मिलिए Ayurvani से – 7 जड़ी-बूटियों का खास संयोजन</summary>
-              <ul>
-                <li>Ayurvani में 7 पारंपरिक आयुर्वेदिक जड़ी-बूटियों का संतुलित मिश्रण शामिल है</li>
-                <li>मस्तिष्क के सामान्य स्वास्थ्य को सपोर्ट करने के लिए तैयार</li>
-                <li>याददाश्त और एकाग्रता को सपोर्ट करने में सहायक</li>
-                <li>तंत्रिका तंत्र के सामान्य स्वास्थ्य को बनाए रखने में सहायक</li>
-                <li>मानसिक स्वास्थ्य और सामान्य सेहत को सपोर्ट करता है</li>
-                <li>आयुर्वेद की अच्छाई को अपनी दैनिक दिनचर्या में शामिल करें</li>
-              </ul>
-            </details>
-
-            <details>
-              <summary>मुख्य सामग्री (7 पारंपरिक जड़ी-बूटियां)</summary>
-              <p>Brahmi, Shankhpushpi, Ashwagandha, Vacha, Jyotishmati, Giloy और Mulethi।</p>
-            </details>
-
-            <details>
-              <summary>Ayurvani कैसे काम करता है?</summary>
-              <ol>
-                <li>प्राकृतिक हर्बल पोषण: 7 पारंपरिक आयुर्वेदिक जड़ी-बूटियों का संयोजन शरीर को हर्बल पोषण प्रदान करता है।</li>
-                <li>मस्तिष्क का स्वास्थ्य: याददाश्त, एकाग्रता और सामान्य मानसिक स्वास्थ्य को सपोर्ट करने में सहायक।</li>
-                <li>तंत्रिका तंत्र का स्वास्थ्य: शरीर के सामान्य तंत्रिका तंत्र के स्वास्थ्य को बनाए रखने में सहायक।</li>
-                <li>दैनिक स्वास्थ्य और सेहत: नियमित दिनचर्या के साथ Ayurvani समग्र स्वास्थ्य और मानसिक सेहत को सपोर्ट करता है।</li>
-              </ol>
-            </details>
-          </div>
+          <img class="t-pdp__certificate-image" src="images/certificate.avif" alt="FSSAI, ISO 14001, HACCP and GMP certifications" loading="lazy">
 
         </div>
       </div>
@@ -2871,6 +2958,20 @@
           <div class="t-stats__tile">
             <img src="images/image2.avif" alt="Ayurvani" loading="lazy">
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor Recommendation Section -->
+    <section class="t-doctor" id="doctor-recommendation">
+      <div class="t-doctor__wrap">
+        <div class="t-doctor__content">
+          <span class="t-eyebrow">डॉक्टर की सलाह</span>
+          <h2>डॉक्टर AyurVani के बारे में क्या कहते हैं?</h2>
+          <p>Ayurvani Capsule का नियमित सेवन बोलने में होने वाली परेशानी में support देने में मदद करता है। यह हकलाने और तुतलाने जैसी problems में speech clarity और बोलने के confidence को support करने के लिए उपयोग किया जा सकता है। सही routine और regular practice के साथ बेहतर results पाने में मदद मिल सकती है।</p>
+        </div>
+        <div class="t-doctor__image">
+          <img src="images/doctor.avif" alt="AyurVani के साथ डॉक्टर" loading="lazy">
         </div>
       </div>
     </section>
@@ -3247,8 +3348,8 @@
   <div class="t-stky" id="t-stky" role="region" aria-label="त्वरित ऑर्डर बार" aria-hidden="true">
     <div class="t-stky__in">
       <div class="t-stky__info">
-        <span class="t-stky__t">Ayurvani</span>
-        <span class="t-stky__p">₹2,499</span>
+        <span class="t-stky__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M3 7V5h14"/><circle cx="17" cy="13" r="1"/></svg>COD Available</span>
+        <span class="t-stky__perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3z"/><path d="M14 9h4l3 3v5h-7z"/><path d="M5 9h5"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>Free Delivery</span>
       </div>
       <button type="button" class="t-stky__btn" data-stky-btn>Order Now</button>
     </div>
