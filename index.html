@@ -13,12 +13,12 @@
       s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script');
 
-      fbq('init', '4360876634186635');
+      fbq('init', '1408875547307931');
       fbq('track', 'PageView');
     </script>
     <noscript>
       <img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=4360876634186635&ev=PageView&noscript=1"
+        src="https://www.facebook.com/tr?id=1408875547307931&ev=PageView&noscript=1"
         alt="" />
     </noscript>
     <!-- End Meta Pixel Code -->
@@ -3523,14 +3523,15 @@
           }
 
           try {
-            await fetch('https://script.google.com/macros/s/AKfycbwB6Wm-tVuIy68GerCcnz91DkjHTHcMd8Bsh9hVR8TeTWRBoa5_v3SUqJsIQ4xtdYUy/exec', {
+           const res=  await fetch('https://script.google.com/macros/s/AKfycbzoZ3bXAuWsVORhm1bseUoA9UCU4MqKYjrGapr-0ElAA7EY_bWqAXaxgJmMxPg_lHKodQ/exec', {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-              body: new URLSearchParams({ name: nameVal, phone: contactVal })
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: JSON.stringify({ name: nameVal, phone: contactVal })
             });
+            console.log('Order submitted:', { name: nameVal, phone: contactVal }, res);
 
-            window.location.href = 'Thankyou.html';
+            // window.location.href = 'Thankyou.html';
           } catch (error) {
             codMsg.textContent = 'ऑर्डर दर्ज नहीं हो पाया। कृपया दोबारा प्रयास करें।';
             codMsg.hidden = false;
